@@ -407,7 +407,7 @@ fc.drawCard = function() {
     fcEls.cardMeta.textContent = cycleSelected
       ? 'No cards found for this cycle / set filter'
       : fc.pool === 'all' && !hasSets
-        ? 'card-sets.js not found — run the fetch script'
+        ? 'card-sets.js not found: run the fetch script'
         : 'Add cards to your decks or switch to All cards';
     fcEls.progressLabel.textContent = 'Pool is empty';
     fcEls.progressFill.style.width  = '0%';
@@ -598,12 +598,12 @@ function updateProgress(poolSize) {
     const weakSeen = weakTotal - weakRemaining;
     const pct = weakTotal > 0 ? Math.min(100, Math.round((weakSeen / weakTotal) * 100)) : 0;
     fcEls.progressFill.style.width  = pct + '%';
-    fcEls.progressLabel.textContent = `Pass 2 — reviewing ${weakSeen} of ${weakTotal} weak cards`;
+    fcEls.progressLabel.textContent = `Pass 2: reviewing ${weakSeen} of ${weakTotal} weak cards`;
   } else {
     const seen = fc.session.seen;
     const pct  = poolSize > 0 ? Math.min(100, Math.round((seen / poolSize) * 100)) : 0;
     fcEls.progressFill.style.width  = pct + '%';
-    fcEls.progressLabel.textContent = `Pass 1 — ${seen} of ${poolSize} cards`;
+    fcEls.progressLabel.textContent = `Pass 1: ${seen} of ${poolSize} cards`;
   }
 }
 
@@ -700,7 +700,7 @@ function showPass2Banner(weakCount) {
   }
 
   fcEls.progressFill.style.width  = '100%';
-  fcEls.progressLabel.textContent = `Pass 1 complete — ${weakCount} card${weakCount === 1 ? '' : 's'} to review`;
+  fcEls.progressLabel.textContent = `Pass 1 complete: ${weakCount} card${weakCount === 1 ? '' : 's'} to review`;
 }
 
 function showSessionComplete(poolSize) {
@@ -729,21 +729,21 @@ function showSessionComplete(poolSize) {
         <div class="fc-summary-stat fc-summary-unsure">&#126; ${unsure} unsure</div>
         <div class="fc-summary-stat fc-summary-blank">&#215; ${blank} blank</div>
         <div class="fc-summary-pct">${pct}% known across ${poolSize} cards</div>
-        ${weakCount > 0 ? `<div class="fc-summary-weak">${weakCount} card${weakCount === 1 ? '' : 's'} to review — see below</div>` : ''}
+        ${weakCount > 0 ? `<div class="fc-summary-weak">${weakCount} card${weakCount === 1 ? '' : 's'} to review, see below</div>` : ''}
         <button class="btn btn-primary fc-restart-btn" id="fc-restart-btn">Start again</button>
       </div>`;
     document.getElementById('fc-restart-btn').addEventListener('click', fcResetSession);
   }
 
   fcEls.progressFill.style.width  = '100%';
-  fcEls.progressLabel.textContent = `All ${poolSize} cards seen — session complete`;
+  fcEls.progressLabel.textContent = `All ${poolSize} cards seen. Session complete`;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function formatMeta(data, full) {
   const parts = [];
-  const typeStr = data.type + (data.subtypes?.length ? ' — ' + data.subtypes.join(', ') : '');
+  const typeStr = data.type + (data.subtypes?.length ? ': ' + data.subtypes.join(', ') : '');
   parts.push(typeStr);
   if (full) {
     if (data.cost      != null) parts.push(`Cost: ${data.cost}`);

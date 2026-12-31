@@ -166,7 +166,7 @@ function saveDeck(side) {
   if (!text) { status.textContent = 'Nothing to save.'; return; }
   state.decks[side] = parseDeck(text);
   saveDeckToStorage(side, text);
-  status.textContent = `Saved — ${state.decks[side].length} cards in pool`;
+  status.textContent = `Saved: ${state.decks[side].length} cards in pool`;
   if (typeof window.refreshDeckAnalysis !== 'undefined') window.refreshDeckAnalysis(side);
   if (typeof window.plausible !== 'undefined') {
     window.plausible('Deck saved', { props: { side } });

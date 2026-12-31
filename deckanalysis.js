@@ -65,7 +65,7 @@ const FACTION_META = {
 
 function renderIdentityBar(identity) {
   if (!identity) {
-    return `<div class="da-id-bar da-id-bar--empty">No identity card found — paste your full decklist including the identity line for faction analysis.</div>`;
+    return `<div class="da-id-bar da-id-bar--empty">No identity card found. Paste your full decklist including the identity line for faction analysis.</div>`;
   }
 
   const { name, data } = identity;
@@ -115,7 +115,7 @@ function renderBreakerCoverage(cards) {
         <div class="da-breaker-type">${label}</div>
         <div class="da-breaker-cards">
           ${isEmpty
-            ? (required ? '<span class="da-flag">⚠ None</span>' : '<span class="da-none">—</span>')
+            ? (required ? '<span class="da-flag">⚠ None</span>' : '<span class="da-none">-</span>')
             : breakerList}
         </div>
       </div>`;
@@ -250,7 +250,7 @@ function renderInfluenceBreakdown(cards, identity) {
     return `
       <div class="da-panel">
         <div class="da-panel-title">Influence <span class="da-panel-sub">${totalSpent}/${infLimit} spent</span></div>
-        <div class="da-empty">No out-of-faction cards${!identityFaction ? ' — save a deck with an identity card for accurate results' : ''}</div>
+        <div class="da-empty">No out-of-faction cards${!identityFaction ? '. Save a deck with an identity card for accurate results' : ''}</div>
       </div>`;
   }
 
@@ -362,7 +362,7 @@ function renderMemoryUsage(cards) {
 
   return `
     <div class="da-panel">
-      <div class="da-panel-title">Full Memory Usage <span class="da-panel-sub">${totalMU}MU total${overLimit ? ' — exceeds base 4MU' : ''}</span></div>
+      <div class="da-panel-title">Full Memory Usage <span class="da-panel-sub">${totalMU}MU total${overLimit ? ', exceeds base 4MU' : ''}</span></div>
       <div class="da-stats-grid" style="margin-bottom:10px;">
         <div class="da-stat ${overLimit ? 'da-stat--warn' : ''}">
           <div class="da-stat-value">${totalMU}</div>
