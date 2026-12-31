@@ -4,14 +4,14 @@ const LEVELS = [
   {
     id:    1,
     name:  'System Gateway',
-    desc:  'The core set — fundamentals of every faction',
+    desc:  'The core set: fundamentals of every faction',
     sets:  ['system_gateway'],
     color: 'var(--corp)',
   },
   {
     id:    2,
     name:  'Elevation',
-    desc:  'The second core set — deepens Gateway mechanics',
+    desc:  'The second core set, which deepens Gateway mechanics',
     sets:  ['elevation'],
     color: 'var(--runner)',
   },
@@ -458,7 +458,7 @@ function chReveal() {
         `<div class="fc-oracle-stats">${chFormatMeta(data, true)}</div>` +
         (data.text ? escCh(data.text) : '<em>No oracle text</em>');
     } else {
-      chEls.oracle.textContent = 'No card data — run the fetch script.';
+      chEls.oracle.textContent = 'No card data. Run the fetch script.';
     }
   }
 }
@@ -577,7 +577,7 @@ function chShowResult() {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function chFormatMeta(data, full) {
-  const parts = [data.type + (data.subtypes?.length ? ' — ' + data.subtypes.join(', ') : '')];
+  const parts = [data.type + (data.subtypes?.length ? ': ' + data.subtypes.join(', ') : '')];
   if (full) {
     if (data.cost          != null) parts.push(`Cost: ${data.cost}`);
     if (data.strength      != null) parts.push(`Str: ${data.strength}`);
